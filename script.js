@@ -1,1 +1,59 @@
 "use strict";
+
+const price = Number(prompt("Enter the price of product"));
+const amount = Number(prompt("Enter the amount of product"));
+const delivery = Number(
+  prompt(
+    "Enter your delivery method \n1 - by yourself \n2 - by Nova Poshta \n3 - by courier",
+  ),
+);
+
+if (
+  Number.isNaN(price) ||
+  Number.isNaN(amount) ||
+  Number.isNaN(delivery) ||
+  price <= 0 ||
+  amount <= 0 ||
+  delivery <= 0 ||
+  delivery >= 4
+) {
+  alert("You entered wrong data, try again");
+} else {
+  const resultPrice = price * amount;
+  let check = resultPrice;
+  const smallDiscount = 0.03;
+  const bigDiscount = 0.05;
+  let yourDiscount = "";
+  let deliveryMethod = "";
+  let deliveryPrice = 0;
+
+  if (resultPrice >= 800) {
+    check *= 1 - bigDiscount;
+    yourDiscount = `${bigDiscount * 100}%`;
+  } else if (resultPrice >= 500) {
+    check *= 1 - smallDiscount;
+    yourDiscount = `${smallDiscount * 100}%`;
+  } else {
+    yourDiscount = "0%";
+  }
+
+  if (delivery === 1) {
+    deliveryMethod = "By yourself";
+  } else if (delivery === 2) {
+    deliveryMethod = "By Nova Poshta";
+    deliveryPrice = 100;
+  } else {
+    deliveryMethod = "By Courier";
+    deliveryPrice = 150;
+  }
+
+  if (check > 1000) {
+    deliveryPrice = 0;
+  }
+
+  check += deliveryPrice;
+
+  alert(
+    `Your order: \n Full price: ${resultPrice} \n Delivery Method: ${deliveryMethod} \n Delivery price: ${deliveryPrice} \n Discount: ${yourDiscount} \n Result: ${check}`,
+  );
+}
